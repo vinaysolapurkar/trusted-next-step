@@ -1,65 +1,133 @@
-import Image from "next/image";
+import Link from "next/link";
+import Hero from "@/components/Hero";
+import { METRICS } from "@/data/constants";
+
+const BIZ_CARDS = [
+  {
+    n: "BUSINESS 1",
+    title: "Profile & Pathfinder",
+    desc: "A living profile and weekly guidance in the inbox — the front door for every person.",
+    href: "/pathfinder",
+    color: "#2EC4B6",
+  },
+  {
+    n: "BUSINESS 2",
+    title: "Talent-Shaping System",
+    desc: "Cohorts, challenges and mentor–mentee pairing: people who teach matched to people who want to learn.",
+    href: "/talent",
+    color: "#6A4C93",
+  },
+  {
+    n: "BUSINESS 3",
+    title: "Leadership Network",
+    desc: "City leader pairs — finance, business and AI acumen together — who run the academy locally.",
+    href: "/leadership",
+    color: "#1F6E8C",
+  },
+  {
+    n: "BUSINESS 4",
+    title: "Outcome-Execution Engine",
+    desc: "Banks with NPAs and companies post problems; leaders and profile-holders bid and solve them.",
+    href: "/outcome",
+    color: "#1B7A43",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div
+      style={{
+        maxWidth: 1180,
+        margin: "0 auto",
+        padding: "24px 18px 60px",
+      }}
+    >
+      <Hero />
+
+      {/* Four business cards */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: 14,
+          marginTop: 22,
+        }}
+      >
+        {BIZ_CARDS.map((b) => (
+          <Link
+            key={b.href}
+            href={b.href}
+            style={{
+              background: "#fff",
+              border: "1px solid #DDE7EB",
+              borderRadius: 14,
+              padding: 16,
+              boxShadow: "0 6px 20px rgba(11,46,79,.10)",
+              borderTop: `4px solid ${b.color}`,
+              textDecoration: "none",
+              display: "block",
+              transition: "transform 0.12s",
+            }}
+            className="hover:-translate-y-1"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div style={{ fontSize: 11, color: "#5B6B73", fontWeight: 700, marginBottom: 4 }}>
+              {b.n}
+            </div>
+            <h3 style={{ margin: "0.2em 0 0.3em", color: "#0B2E4F", fontSize: 16 }}>
+              {b.title}
+            </h3>
+            <p style={{ margin: 0, color: "#5B6B73", fontSize: 12.5 }}>{b.desc}</p>
+          </Link>
+        ))}
+      </div>
+
+      {/* Thread note */}
+      <div
+        style={{
+          background: "#fff",
+          borderLeft: "5px solid #2EC4B6",
+          borderRadius: 10,
+          padding: "14px 16px",
+          boxShadow: "0 6px 20px rgba(11,46,79,.10)",
+          marginTop: 18,
+        }}
+      >
+        <b style={{ color: "#0B2E4F" }}>The thread that ties them.</b> A person grows a
+        Profile, Pathfinder builds their mindset and skills, the Talent system shapes and
+        pairs them, the Leadership network deploys them locally, and the Outcome engine
+        turns proven capability into paid problem-solving. Employers see all of it as
+        qualitative 6C, 3I and Dreyfus insight — not just a resume.
+      </div>
+
+      {/* Metrics strip */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gap: 12,
+          marginTop: 18,
+        }}
+      >
+        {METRICS.map(([v, l]) => (
+          <div
+            key={l}
+            style={{
+              background: "#fff",
+              border: "1px solid #DDE7EB",
+              borderRadius: 12,
+              padding: 14,
+              boxShadow: "0 6px 20px rgba(11,46,79,.10)",
+            }}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div
+              style={{ fontSize: 24, fontWeight: 800, color: "#0B2E4F" }}
+            >
+              {v}
+            </div>
+            <div style={{ fontSize: 12, color: "#5B6B73" }}>{l}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
